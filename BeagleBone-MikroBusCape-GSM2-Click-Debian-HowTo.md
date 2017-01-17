@@ -1,8 +1,10 @@
-# BeagleBone MikroBus Cape + GSM2/3 Click HowTo
+# BeagleBone MikroBus Cape + GSM2/3 Click Debian HowTo
 ![BB SH](images/bb-gsm3-click.jpg)
 based on, many thanks to: 
 * http://learn.mikroe.com/mikrobus-cape-beaglebone-shield/
 * https://www.hackster.io/anemoi/lean-green-rc-sailing-machine-2cdde5 (great page)
+
+Tested on Debian 8 jessie
 
 ## Disable universal cape
 Open file `/boot/uEnv.txt` find line 
