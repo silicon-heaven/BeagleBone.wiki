@@ -1,8 +1,8 @@
 # BeagleBone MikroBus Cape + GSM2/3 Click HowTo
 ![BB SH](images/bb-gsm3-click.jpg)
-based on 
+based on, many thanks to: 
 * http://learn.mikroe.com/mikrobus-cape-beaglebone-shield/
-* https://www.hackster.io/anemoi/lean-green-rc-sailing-machine-2cdde5
+* https://www.hackster.io/anemoi/lean-green-rc-sailing-machine-2cdde5 (great page)
 
 ## Disable universal cape
 Open file `/boot/uEnv.txt` find line 
