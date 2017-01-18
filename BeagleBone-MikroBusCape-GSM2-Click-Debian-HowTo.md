@@ -74,6 +74,8 @@ exit minicom `Ctrl-A Z X`
 ```sh
 minicom -b 115200 -D /dev/ttyO2
 ```
+# Connect to internet
+## PPP configuration
 change `/etc/chatscripts/pap` to
 ```
 # You can use this script unmodified to connect to sites which allow
@@ -154,17 +156,43 @@ novj
 # to /var/log/message.
 debug
 ```
+Test connection
+
 to connect to internet
 ```sh
 sudo pon
 ```
-to dissconnect
+to disconnect
 ```sh
 sudo poff
 ```
-
+## Connect on boot using systemd
+create file `/etc/systemd/system/ppp@.service`
+```
+[Unit]
+Description=PPTP link to %I
+After=network.target
+[Service]
+Type=forking
+# PIDFile=/run/ppp-%i.pid
+ExecStart=/usr/bin/pon %I
+ExecStop=/usr/bin/poff %I
+ExecReload=/usr/bin/poff -r %I
+[Install]
+WantedBy=multi-user.target
+```
+enable service, note that service name `provider` must be the same as filename `/etc/ppp/peers/provider`
+```sh
+sudo systemctl enable ppp@provider
+sudo systemctl start ppp@provider
+```
 to inspect connect log
 ```sh
 sudo journalctl -f
 ```
-
+## OpenVPN client
+Copy your OpenVPN config file to `/etc/openvpn/silicon-heaven.conf`
+```sh
+sudo systemctl enable openvpn@silicon-heaven
+sudo systemctl start openvpn@silicon-heaven
+```
