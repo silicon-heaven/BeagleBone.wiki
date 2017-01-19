@@ -31,7 +31,7 @@
 No data / Zero lenght data
 
 #### PackedUInt
-LSB is always the right most bit
+LSB is always the rightmost bit
 ```
 0 ... 127                 |0|x|x|x|x|x|x|x|<-- LSB
 128 ... 16383 (2^14-1)    |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- LSB
