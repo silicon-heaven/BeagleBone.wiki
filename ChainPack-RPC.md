@@ -100,6 +100,6 @@ MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
 | 5 | Params | any | |
 | 6 | Result | any | |
 | 7 | Error | List  | (ErrorCode &#124; ErrorMessage)[, ErrorData] |
-| 8 | ErrorCode | Int  |  |
+| 8 | ErrorCode | UInt  |  |
 | 9 | ErrorMessage | Blob  |  |
 | 10 | ErrorData | any | |
