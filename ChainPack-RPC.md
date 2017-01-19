@@ -117,3 +117,4 @@ the metatype info is inserted to this plain data representation using TypeInfo c
 |List|MetaTypeId|Request|UInt|MetatTypeId|Id|10|Blob|MetaTypeId|Method|3|'f'|'o'|'o'|Int|MetaTypeId|Params|123|TERM|
   +-->[   rpc::Request  ] +-->[ rpc::Id     ]    +-->[   rpc::Method  ]               +->[  rpc::Params   ]
 ```
+|List_|MetaTypeId|Request_|UInt_|MetatTypeId|Id_|10|Blob_|MetaTypeId|Method_|3|'f'|'o'|'o'|Int_|MetaTypeId|Params_|123|TERM
