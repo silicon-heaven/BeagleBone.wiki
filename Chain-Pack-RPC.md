@@ -73,7 +73,7 @@ LSB is always the right most bit
 | 2 | UnsignedInt | PackedInt | QVariant::Int |  |
 | 3 | SignedInt | PackedSignedInt | QVariant::Int |  |
 | 4 | Double | PackedDouble | QVariant::Double |  |
-| 5 | Bool | PackedNull | QVariant::Bool |  |
+| 5 | Bool | PackedUnsignedInt | QVariant::Bool | int values 0, 1 |
 | 6 | Blob | PackedBlob | QVariant::ByteArray |  |
 | 7 | String (utf8) | PackedBlob | QVariant::String |  |
 | 8 | List | PackedList | QVariant::List |  |
