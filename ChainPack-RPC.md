@@ -80,8 +80,8 @@ LSB is always the right most bit
 | 9 | Table | PackedTable | QVariant::List |  |
 | 10 | Map | PackedMap | QVariant::Map |  |
 | 11 | DateTime | PackedBlob | QVariant::DateTime | yyyy-MM-ddThh:mm:ss[.zzz][+xx] |
-| 12 | MetaTypeId | PackedInt | ID of meta data chained to TypeId |
-| 13 | MetaTypeName | PackedBlob | Name of meta data chained to TypeId |
+| 12 | MetaTypeId | PackedInt | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
+| 13 | MetaTypeName | PackedBlob | Name of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
 | 14 | MetaTypeNameSpaceId | PackedInt | Name space ID of meta data chained to TypeId |
 | 15 | MetaTypeNameSpaceName | PackedBlob | Name space name of meta data chained to TypeId |
 
@@ -94,12 +94,12 @@ MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
 |---|---|---|---|
 | 0 | Id | UInt | MUST be the first item in Request or Response |
 | 1 | Request | List | Id, Method [, Params]  |
-| 2 | Response | List | Id, (Result | Error) |
+| 2 | Response | List | Id, (Result &#124; Error) |
 | 3 | Notify | List | Method [, Params] |
 | 4 | Method | Blob |  |
 | 5 | Params | any | |
 | 6 | Result | any | |
-| 7 | Error | List  | (ErrorCode | ErrorMessage)[, ErrorData] |
+| 7 | Error | List  | (ErrorCode &#124; ErrorMessage)[, ErrorData] |
 | 8 | ErrorCode | Int  |  |
 | 9 | ErrorMessage | Blob  |  |
 | 10 | ErrorData | any | |
