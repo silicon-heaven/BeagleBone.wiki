@@ -40,8 +40,8 @@ LSB is always the right most bit
 #### PackedSignedInt
 LSB is always the right most bit
 ```
-+/- 0 ... 63                    |0|x|x|x|x|x|x|s|<-- LSB
-+/- 64 ... 8191 (2^13-1)       |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|s|<-- LSB
++/- 0 ... 63                  |0|x|x|x|x|x|x|s|<-- LSB
++/- 64 ... 8191 (2^13-1)      |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|s|<-- LSB
 +/- 8192 ... 1048575 (2^20-1) |1|x|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|s|<-- LSB
 ```
 #### PackedDouble
