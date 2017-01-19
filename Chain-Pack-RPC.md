@@ -19,7 +19,9 @@
 | Name | Note |
 |---|---|
 | PackedNull | |
-| PackedInt | |
+| PackedUnsignedInt | |
+| PackedSignedInt | Same as PackedUnsignedInt but value is rotated one bit left and sign is stored in LSB |
+| PackedDouble | |
 | PackedBlob | |
 | PackedList | |
 | PackedTable | |
@@ -28,16 +30,25 @@
 #### PackedNull
 No data / Zero lenght data
 
-#### PackedInt
+#### PackedUnsignedInt
 LSB is always the right most bit
 ```
 0 ... 127                 |0|x|x|x|x|x|x|x|<-- LSB
 128 ... 16383 (2^14-1)    |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- LSB
 2^14 ... 2097151 (2^21-1) |1|x|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- LSB
 ```
+#### PackedSignedInt
+LSB is always the right most bit
+```
++/- 0 ... 63                    |0|x|x|x|x|x|x|s|<-- LSB
++/- 64 ... 8191 (2^13-1)       |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|s|<-- LSB
++/- 8192 ... 1048575 (2^20-1) |1|x|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|s|<-- LSB
+```
+#### PackedDouble
+8 bytes blob
 
 #### PackedBlob
-| PackedInt | binary data |
+| PackedUnsignedInt | binary data |
 |---|---|
 | length | data |
 
@@ -59,40 +70,16 @@ LSB is always the right most bit
 |---|---|---|---|---|
 | 0 | TERM | PackedNull | N/A | Internal type used for the list and map termination |
 | 1 | Null | PackedNull | QVariant::Invalid |  |
-| 2 | Int | PackedInt | QVariant::Int |  |
-| 3 | Double | PackedBlob | QVariant::Double |  |
-| 4 | Bool | PackedNull | QVariant::Bool |  |
-| 5 | Blob | PackedBlob | QVariant::ByteArray |  |
-| 6 | String (utf8) | PackedBlob | QVariant::String |  |
-| 7 | List | PackedList | QVariant::List |  |
-| 8 | Table | PackedTable | QVariant::List |  |
-| 9 | Map | PackedMap | QVariant::Map |  |
-| 10 | DateTime | PackedInt | QVariant::DateTime |  |
-| Reserved | 11-15 | x | |
-
-#### TypeId
-
-| Value | Name | Packing Format | QVariant type afinity | Note |
-|---|---|---|---|---|
-| 0 | TERM | Zero lenght data | N/A | Internal type used for the list and map termination |
-| 1 | Null | PackedNull |  |
-| Int | 2 | PackedInt | |
-| Double | 3 | PackedBlob | |
-| Bool | 4 | PackedNull | |
-| Blob | 5 | PackedBlob | |
-| String (utf8) | 6 | PackedBlob | |
-| List | 7 | PackedList | |
-| Table | 8 | PackedTable | |
-| Map | 9 | PackedMap | |
-| DateTime | 10 | PackedBlob | |
-| Reserved | 11-15 | x | |
-| 0 | PackedNull | Null | QVariant::Invalid |
-| 1 | PackedInt | Int | QVariant::Int |
-| 2 | PackedBlob | Blob | QVariant::ByteArray |
-| 3 | PackedList | List | QVariant::List |
-| 4 | PackedTable | Table | QVariant::List |
-| 5 | PackedMap | Map | QVariant::Map |
-
+| 2 | UnsignedInt | PackedInt | QVariant::Int |  |
+| 3 | SignedInt | PackedSignedInt | QVariant::Int |  |
+| 4 | Double | PackedDouble | QVariant::Double |  |
+| 5 | Bool | PackedNull | QVariant::Bool |  |
+| 6 | Blob | PackedBlob | QVariant::ByteArray |  |
+| 7 | String (utf8) | PackedBlob | QVariant::String |  |
+| 8 | List | PackedList | QVariant::List |  |
+| 9 | Table | PackedTable | QVariant::List |  |
+| 10 | Map | PackedMap | QVariant::Map |  |
+| 11 | DateTime | PackedInt | QVariant::DateTime |  |
 
 #### RPC 16-127
 | Type | TypeID | Supported PackingFormat | Note |
