@@ -79,7 +79,7 @@ LSB is always the right most bit
 | 8 | List | PackedList | QVariant::List |  |
 | 9 | Table | PackedTable | QVariant::List |  |
 | 10 | Map | PackedMap | QVariant::Map |  |
-| 11 | DateTime | PackedInt | QVariant::DateTime |  |
+| 11 | DateTime | PackedBlob | QVariant::DateTime | yyyy-MM-ddThh:mm:ss[.zzz][+xx] |
 
 #### RPC 16-127
 | Type | TypeID | Supported PackingFormat | Note |
