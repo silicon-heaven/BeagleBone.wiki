@@ -1,63 +1,81 @@
-# Silicon Heaven RPC 
+# Chain Pack RPC
 
 ## Serialization
-### Packed value
-| PackedInt | binary data |
+### PackedValue
+| uint8_t | binary blob |
 |---|---|
-| type | data |
-### Type
-Type is integer number in `PackedInt` format, bits 2-0 have special meaning, we call them `PackingFormat`. 
+| TypeInfo | PackedData |
+### TypeInfo
+```
+|x|xxxxxxx|
+ | ------- 
+ |    +---------- TypeId
+ +--------------- ChainBit
+```
+*TypeId* - integer number of value 0 .. 127
+*ChainBit* - tells that there is a PackedValue directly after TypeInfo and it contains MetaData for this TypeId
 
-| bits N-3 | bits 2-0 |
+### PackedData formats
+| Name | Note |
 |---|---|
-| Type ID | PackingFormat |
+| PackedNull | |
+| PackedInt | |
+| PackedBlob | |
+| PackedList | |
+| PackedTable | |
+| PackedMap | |
 
- 
-#### PackingFormat
-Packing schema allows us to skip/deserialize values of unknown type.
+#### PackedNull
+No data / Zero lenght data
 
-| Value | Name | TypeID afinity | QVariant type afinity |
-|---|---|---|---|
-| 0 | PackedNull | Null | QVariant::Invalid |
-| 1 | PackedInt | Int | QVariant::Int |
-| 2 | PackedBlob | Blob | QVariant::ByteArray |
-| 3 | PackedList | List | QVariant::List |
-| 4 | PackedTable | Table | QVariant::List |
-| 5 | PackedMap | Map | QVariant::Map |
-
-##### PackedNull
-No data after Type
-##### PackedInt
+#### PackedInt
+LSB is always the right most bit
 ```
-0 ... 127                 |0|x|x|x|x|x|x|x|
-128 ... 16383 (2^14-1)    |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|
-2^14 ... 2097151 (2^21-1) |1|x|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|
+0 ... 127                 |0|x|x|x|x|x|x|x|<-- LSB
+128 ... 16383 (2^14-1)    |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- LSB
+2^14 ... 2097151 (2^21-1) |1|x|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- LSB
 ```
 
-##### PackedBlob
+#### PackedBlob
 | PackedInt | binary data |
 |---|---|
 | length | data |
 
-##### PackedList
+#### PackedList
 ```
-| packed value 0 | packed value 1 | ... | packed value N-1 | TERM |
+| PackedValue 0 | PackedValue 1 | ... | PackedValue N-1 | TERM |
 ```
-##### PackedTable
+#### PackedTable
 ```
-| Data Type PackedInt | value data 0 | value data 1 | ... | value data N-1 | TERM |
-```
-##### PackedMap
-```
-| String key 0 | packed value 0 | key 1 | packed value 1 | ... | key N | packed value N | TERM |
-```
+| TypeInfo | PackedData 0 | PackedData 1 | ... | PackedData N-1 | TERM |
 
-### Types
-#### Basic 0-15
-| TypeName | TypeID | Supported PackingFormat | Note |
-|---|---|---|---|
-| TERM | 0 | PackedNull | Internal type used for the list and map termination |
-| Null | 1 | PackedNull |  |
+```
+#### PackedMap
+```
+| PackedValue key 0 | PackedValue value 0 | PackedValue key 1 | PackedValue value 1 | ... | PackedValue key N | PackedValue value N | TERM |
+```
+### TypeId
+| value | TypeName | PackedData format | QVariant afinity | Note |
+|---|---|---|---|---|
+| 0 | TERM | PackedNull | N/A | Internal type used for the list and map termination |
+| 1 | Null | PackedNull | QVariant::Invalid |  |
+| 2 | Int | PackedInt | QVariant::Int |  |
+| 3 | Double | PackedBlob | QVariant::Double |  |
+| 4 | Bool | PackedNull | QVariant::Bool |  |
+| 5 | Blob | PackedBlob | QVariant::ByteArray |  |
+| 6 | String (utf8) | PackedBlob | QVariant::String |  |
+| 7 | List | PackedList | QVariant::List |  |
+| 8 | Table | PackedTable | QVariant::List |  |
+| 9 | Map | PackedMap | QVariant::Map |  |
+| 10 | DateTime | PackedInt | QVariant::DateTime |  |
+| Reserved | 11-15 | x | |
+
+#### TypeId
+
+| Value | Name | Packing Format | QVariant type afinity | Note |
+|---|---|---|---|---|
+| 0 | TERM | Zero lenght data | N/A | Internal type used for the list and map termination |
+| 1 | Null | PackedNull |  |
 | Int | 2 | PackedInt | |
 | Double | 3 | PackedBlob | |
 | Bool | 4 | PackedNull | |
@@ -68,6 +86,13 @@ No data after Type
 | Map | 9 | PackedMap | |
 | DateTime | 10 | PackedBlob | |
 | Reserved | 11-15 | x | |
+| 0 | PackedNull | Null | QVariant::Invalid |
+| 1 | PackedInt | Int | QVariant::Int |
+| 2 | PackedBlob | Blob | QVariant::ByteArray |
+| 3 | PackedList | List | QVariant::List |
+| 4 | PackedTable | Table | QVariant::List |
+| 5 | PackedMap | Map | QVariant::Map |
+
 
 #### RPC 16-127
 | Type | TypeID | Supported PackingFormat | Note |
