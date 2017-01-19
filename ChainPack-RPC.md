@@ -80,10 +80,10 @@ LSB is always the right most bit
 | 9 | Table | PackedTable | QVariant::List |  |
 | 10 | Map | PackedMap | QVariant::Map |  |
 | 11 | DateTime | PackedBlob | QVariant::DateTime | yyyy-MM-ddThh:mm:ss[.zzz][+xx] |
-| 12 | MetaTypeId | PackedInt | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
-| 13 | MetaTypeName | PackedBlob | Name of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
-| 14 | MetaTypeNameSpaceId | PackedInt | Name space ID of meta data chained to TypeId |
-| 15 | MetaTypeNameSpaceName | PackedBlob | Name space name of meta data chained to TypeId |
+| 12 | MetaTypeId | PackedInt | | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
+| 13 | MetaTypeName | PackedBlob | | Name of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
+| 14 | MetaTypeNameSpaceId | PackedInt | | Name space ID of meta data chained to TypeId |
+| 15 | MetaTypeNameSpaceName | PackedBlob | | Name space name of meta data chained to TypeId |
 
 ## RPC
 ChainPack RPC is relaxed form of JSON RPC, for example jsonrpc key is not required
