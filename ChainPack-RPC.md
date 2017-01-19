@@ -1,4 +1,4 @@
-# Chain Pack RPC
+# ChainPack RPC
 
 ## Serialization
 ### PackedValue
