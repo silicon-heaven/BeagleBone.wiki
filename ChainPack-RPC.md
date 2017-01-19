@@ -70,8 +70,8 @@ LSB is always the right most bit
 |---|---|---|---|---|
 | 0 | TERM | PackedNull | N/A | Internal type used for the list and map termination |
 | 1 | Null | PackedNull | QVariant::Invalid |  |
-| 2 | UnsignedInt | PackedUInt | QVariant::UInt |  |
-| 3 | SignedInt | PackedInt | QVariant::Int |  |
+| 2 | UInt | PackedUInt | QVariant::UInt |  |
+| 3 | Int | PackedInt | QVariant::Int |  |
 | 4 | Double | PackedDouble | QVariant::Double |  |
 | 5 | Bool | PackedUInt | QVariant::Bool | int values 0, 1 |
 | 6 | Blob | PackedBlob | QVariant::ByteArray |  |
@@ -80,23 +80,26 @@ LSB is always the right most bit
 | 9 | Table | PackedTable | QVariant::List |  |
 | 10 | Map | PackedMap | QVariant::Map |  |
 | 11 | DateTime | PackedBlob | QVariant::DateTime | yyyy-MM-ddThh:mm:ss[.zzz][+xx] |
+| 12 | MetaTypeId | PackedInt | ID of meta data chained to TypeId |
+| 13 | MetaTypeName | PackedBlob | Name of meta data chained to TypeId |
+| 14 | MetaTypeNameSpaceId | PackedInt | Name space ID of meta data chained to TypeId |
+| 15 | MetaTypeNameSpaceName | PackedBlob | Name space name of meta data chained to TypeId |
 
-#### RPC 16-127
-| Type | TypeID | Supported PackingFormat | Note |
+## RPC
+ChainPack RPC is relaxed form of JSON RPC, for example jsonrpc key is not required
+
+MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
+
+| Value | MetaTypeId | Supported TypeId | Note |
 |---|---|---|---|
-| Request | 16 | PackedList |  |
-| Response | 17| PackedList |  |
-| Notify | 18 | PackedList |  |
-| Id | 19 | PackedInt |  |
-| Method | 20 | PackedBlob |  |
-| Params | 21 | any | Depending on packing format see [PackingFormat](#packingformat)  |
-| Result | 22 | any | Depending on packing format see [PackingFormat](#packingformat) |
-| Error | 23 | PackedList  |  |
-| ErrorCode | 24 | PackedInt  |  |
-| ErrorMessage | 25 | PackedBlob  |  |
-| ErrorData | 26 | any | Depending on packing format see [PackingFormat](#packingformat) |
-
-#### Reserved 128 - 1023
-#### User 1024 - 2047
-TypeID >= 2048 needs at least 3 bytes  in PackedInt format. 
-
+| 0 | Id | UInt | MUST be the first item in Request or Response |
+| 1 | Request | List | Id, Method [, Params]  |
+| 2 | Response | List | Id, (Result | Error) |
+| 3 | Notify | List | Method [, Params] |
+| 4 | Method | Blob |  |
+| 5 | Params | any | |
+| 6 | Result | any | |
+| 7 | Error | List  | (ErrorCode | ErrorMessage)[, ErrorData] |
+| 8 | ErrorCode | Int  |  |
+| 9 | ErrorMessage | Blob  |  |
+| 10 | ErrorData | any | |
