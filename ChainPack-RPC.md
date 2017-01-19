@@ -103,3 +103,10 @@ MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
 | 8 | ErrorCode | UInt  |  |
 | 9 | ErrorMessage | Blob  |  |
 | 10 | ErrorData | any | |
+
+### RPC Examples
+#### Simple request
+`foo(123)` with request Id == 10
+```
+|MetaTypeId|Request|List|Id|10|Method|3|'f'|'o'|'o'|TERM|
+```
