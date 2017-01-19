@@ -19,8 +19,8 @@
 | Name | Note |
 |---|---|
 | PackedNull | |
-| PackedUnsignedInt | |
-| PackedSignedInt | Same as PackedUnsignedInt but value is rotated one bit left and sign is stored in LSB |
+| PackedUInt | |
+| PackedInt | Same as PackedUInt but value is rotated one bit left and sign is stored in LSB |
 | PackedDouble | |
 | PackedBlob | |
 | PackedList | |
@@ -30,14 +30,14 @@
 #### PackedNull
 No data / Zero lenght data
 
-#### PackedUnsignedInt
+#### PackedUInt
 LSB is always the right most bit
 ```
 0 ... 127                 |0|x|x|x|x|x|x|x|<-- LSB
 128 ... 16383 (2^14-1)    |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- LSB
 2^14 ... 2097151 (2^21-1) |1|x|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- LSB
 ```
-#### PackedSignedInt
+#### PackedInt
 LSB is always the right most bit
 ```
 +/- 0 ... 63                  |0|x|x|x|x|x|x|s|<-- LSB
@@ -48,7 +48,7 @@ LSB is always the right most bit
 8 bytes blob
 
 #### PackedBlob
-| PackedUnsignedInt | binary data |
+| PackedUInt | binary data |
 |---|---|
 | length | data |
 
@@ -70,10 +70,10 @@ LSB is always the right most bit
 |---|---|---|---|---|
 | 0 | TERM | PackedNull | N/A | Internal type used for the list and map termination |
 | 1 | Null | PackedNull | QVariant::Invalid |  |
-| 2 | UnsignedInt | PackedInt | QVariant::Int |  |
-| 3 | SignedInt | PackedSignedInt | QVariant::Int |  |
+| 2 | UnsignedInt | PackedUInt | QVariant::UInt |  |
+| 3 | SignedInt | PackedInt | QVariant::Int |  |
 | 4 | Double | PackedDouble | QVariant::Double |  |
-| 5 | Bool | PackedUnsignedInt | QVariant::Bool | int values 0, 1 |
+| 5 | Bool | PackedUInt | QVariant::Bool | int values 0, 1 |
 | 6 | Blob | PackedBlob | QVariant::ByteArray |  |
 | 7 | String (utf8) | PackedBlob | QVariant::String |  |
 | 8 | List | PackedList | QVariant::List |  |
