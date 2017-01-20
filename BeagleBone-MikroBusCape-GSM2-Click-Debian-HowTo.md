@@ -197,14 +197,14 @@ sudo systemctl enable openvpn@silicon-heaven
 sudo systemctl start openvpn@silicon-heaven
 ```
 ## Restart connection when internet is not accessible
-### Check internet connection script
+### Check internet connectivity script
 
 Create executable file `/etc/systemd/system/checkInternetConnectivity.sh`
 ```sh
 touch /etc/systemd/system/checkInternetConnectivity.sh
 chmod +x /etc/systemd/system/checkInternetConnectivity.sh
 ```
-
+paste following lines into created file
 ```sh
 #!/bin/bash
 
@@ -251,4 +251,35 @@ systemctl start $PPP_SERVICE
 sleep 10
 echo "starting service $OPENVPN_SERVICE" 
 systemctl start $OPENVPN_SERVICE
+```
+
+### Run script periodically using systemd timer service
+
+create file `/etc/systemd/system/checkInternetConnectivity.service`
+```
+[Unit]
+Description=Check internet connectivity service
+
+[Service]
+Type=simple
+ExecStart=/etc/systemd/system/checkInternetConnectivity.sh
+```
+
+create file `/etc/systemd/system/checkInternetConnectivity.timer`
+```
+[Unit]
+Description=Check internet connectivity every 10 minutes
+
+[Timer]
+OnBootSec=90
+OnCalendar=*:0/10
+
+[Install]
+WantedBy=multi-user.target
+```
+
+enable and run timer service
+```sh
+sudo systemctl enable checkInternetConnectivity.timer
+sudo systemctl start checkInternetConnectivity.timer
 ```
