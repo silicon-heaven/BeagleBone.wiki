@@ -196,3 +196,59 @@ Copy your OpenVPN config file to `/etc/openvpn/silicon-heaven.conf`
 sudo systemctl enable openvpn@silicon-heaven
 sudo systemctl start openvpn@silicon-heaven
 ```
+## Restart connection when internet is not accessible
+### Check internet connection script
+
+Create executable file `/etc/systemd/system/checkInternetConnectivity.sh`
+```sh
+touch /etc/systemd/system/checkInternetConnectivity.sh
+chmod +x /etc/systemd/system/checkInternetConnectivity.sh
+```
+
+```sh
+#!/bin/bash
+
+GOOGLE_HOST=google.com
+GOOGLE_DNS_HOST=8.8.8.8
+SILICON_HEAVEN_HOST=35.167.83.38
+
+PPP_SERVICE=ppp@provider
+OPENVPN_SERVICE=openvpn@silicon-heaven
+
+check_ping()
+{
+    local HOST=$1
+    echo "trying to ping $HOST $2 ..." 
+    ping -c 1 $HOST 
+    if [[ $? -gt 0 ]] ; then
+        echo "ERROR unreachable"
+        return 1 
+    fi  
+    echo "OK"
+    return 0
+}
+
+check_ping $GOOGLE_DNS_HOST "Google DNS"
+if [[ $? -eq 0 ]] ; then
+    check_ping $GOOGLE_HOST 
+    if [[ $? -eq 0 ]] ; then
+        check_ping $SILICON_HEAVEN_HOST "silicon-heaven OpenVPN"
+        if [[ $? -eq 0 ]] ; then
+            exit 0
+        fi  
+    fi  
+fi  
+
+echo "stopping service $OPENVPN_SERVICE" 
+systemctl stop $OPENVPN_SERVICE
+sleep 5
+echo "stopping service $PPP_SERVICE" 
+systemctl stop $PPP_SERVICE
+sleep 10
+
+echo "starting service $PPP_SERVICE" 
+systemctl start $PPP_SERVICE
+sleep 10
+echo "starting service $OPENVPN_SERVICE" 
+systemctl start $OPENVPN_SERVICE
+```
