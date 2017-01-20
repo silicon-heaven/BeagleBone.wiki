@@ -114,4 +114,4 @@ basicaly it is packed as JSON `["id":10, "method":"foo", "params":123]`
 
 the metatype info is inserted to this plain data representation using TypeInfo chaining
 
-`|List`|MetaTypeId|Request`|UInt`|MetatTypeId|Id`|10|Blob`|MetaTypeId|Method`|3|'f'|'o'|'o'|Int`|MetaTypeId|Params`|123|TERM`
+`|List`_|MetaTypeId|Request_`|UInt`_|MetatTypeId|Id_`|10|Blob`_|MetaTypeId|Method_`|3|'f'|'o'|'o'|Int`_|MetaTypeId|Params_`|123|TERM`
