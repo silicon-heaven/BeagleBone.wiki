@@ -17,8 +17,15 @@ and change it to
 
 and reboot
 
-## Make BB-MIKROBUS-01-00A1.dtbo
+## Enable UART on MikroBus cape SLOT #1
+There are more options to do that:
+* use BB-UART2 
+* use BB-MIKROBUS-01 this overlay is not included in Debian image and must be compiled
 
+### BB-UART2 
+To make instalation permanent add `CAPE=BB-UART2` to `/etc/default/capemgr` and reboot
+
+### BB-MIKROBUS-01
 Download [BB-MIKROBUS-01-00A1.dts](https://github.com/MikroElektronika/MikroBUS_Cape/blob/master/BB-MIKROBUS-01-00A1.dts) and compile it.
 ```sh
 dtc -O dtb -o BB-MIKROBUS-01-00A1.dtbo -b 0 -@ BB-MIKROBUS-01-00A1.dts
