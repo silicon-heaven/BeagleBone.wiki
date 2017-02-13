@@ -106,9 +106,11 @@ MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
 
 ### JSON Examples
 #### MessagePack example
-`{"compact":true, "schema":0}`
+JSON `{"compact":true,"schema":0}` 27 bytes
 
-`|Map|String|7|'c'|'o'|'m'|'p'|'a'|'c'|'t'|Bool|1|String|6|'s'|'c'|'h'|'e'|'m'|'a'|UInt|0|TERM|`
+MessagePack 18 bytes
+
+ChainPack `|Map|String|7|'c'|'o'|'m'|'p'|'a'|'c'|'t'|Bool|1|String|6|'s'|'c'|'h'|'e'|'m'|'a'|UInt|0|TERM|` 23 bytes
 
 ### RPC Examples
 #### Simple request
