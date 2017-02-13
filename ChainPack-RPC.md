@@ -108,10 +108,10 @@ MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
 #### Simple request
 `foo(123)` with request Id == 10
 
-basicaly it is packed as JSON `["id":10, "method":"foo", "params":123]`
+basicaly it is packed as JSON `{"id":10, "method":"foo", "params":123}`
 
-`|List|UInt|10|Blob|3|'f'|'o'|'o'|Int|10|Int|123|TERM|`
+`|Map|UInt|10|Blob|3|'f'|'o'|'o'|Int|10|Int|123|TERM|`
 
 the metatype info is inserted to this plain data representation using TypeInfo chaining
 
-`|List`_|MetaTypeId|Request_`|UInt`_|MetatTypeId|Id_`|10|Blob`_|MetaTypeId|Method_`|3|'f'|'o'|'o'|Int`_|MetaTypeId|Params_`|123|TERM`
+`|Map`_|MetaTypeId|Request_`|UInt`_|MetatTypeId|Id_`|10|Blob`_|MetaTypeId|Method_`|3|'f'|'o'|'o'|Int`_|MetaTypeId|Params_`|123|TERM`
