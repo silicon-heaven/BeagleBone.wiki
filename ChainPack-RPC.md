@@ -107,6 +107,9 @@ MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
 ### JSON Examples
 #### MessagePack example
 `{"compact":true, "schema":0}`
+
+`|Map|String|7|'c'|'o'|'m'|'p'|'a'|'c'|'t'|Bool|1|String|6|'s'|'c'|'h'|'e'|'m'|'a'|UInt|0|TERM|`
+
 ### RPC Examples
 #### Simple request
 `foo(123)` with request Id == 10
