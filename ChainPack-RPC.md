@@ -104,6 +104,9 @@ MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
 | 9 | ErrorMessage | Blob  |  |
 | 10 | ErrorData | any | |
 
+### JSON Examples
+#### MessagePack example
+`{"compact":true, "schema":0}`
 ### RPC Examples
 #### Simple request
 `foo(123)` with request Id == 10
