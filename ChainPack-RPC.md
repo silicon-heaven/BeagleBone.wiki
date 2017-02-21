@@ -120,7 +120,7 @@ JSON `{"compact":true,"schema":0}` 27 bytes
 
 MessagePack 18 bytes
 
-ChainPack `|Map|String|7|'c'|'o'|'m'|'p'|'a'|'c'|'t'|True|String|6|'s'|'c'|'h'|'e'|'m'|'a'|TinyUInt(0)|TERM|` 21 bytes
+ChainPack `|Map|7|'c'|'o'|'m'|'p'|'a'|'c'|'t'|True|6|'s'|'c'|'h'|'e'|'m'|'a'|TinyUInt(0)|TERM|` 19 bytes
 
 ### RPC Examples
 #### Simple request
