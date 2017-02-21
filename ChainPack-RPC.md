@@ -73,7 +73,7 @@ LSB is always the right most bit
 | 2 | UInt | PackedUInt | QVariant::UInt |  |
 | 3 | Int | PackedInt | QVariant::Int |  |
 | 4 | Double | PackedDouble | QVariant::Double |  |
-| 5 | Bool | PackedUInt | QVariant::Bool | int values 0, 1 |
+| 5 | Bool | PackedUInt | QVariant::Bool | for bool values in Table, single bool value can be packed as True or False |
 | 6 | Blob | PackedBlob | QVariant::ByteArray |  |
 | 7 | String (utf8) | PackedBlob | QVariant::String |  |
 | 8 | List | PackedList | QVariant::List |  |
@@ -84,6 +84,10 @@ LSB is always the right most bit
 | 13 | MetaTypeName | PackedBlob | | Name of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
 | 14 | MetaTypeNameSpaceId | PackedInt | | Name space ID of meta data chained to TypeId |
 | 15 | MetaTypeNameSpaceName | PackedBlob | | Name space name of meta data chained to TypeId |
+| 16 | True | PackedNull | QVariant::Bool | |
+| 17 | False | PackedNull | QVariant::Bool | |
+| 18-63 | reserved | | |  |
+| 64-127 | TinyUInt | PackedNull | QVariant::Int | unsigned int, values 0-63 |
 
 ## RPC
 ChainPack RPC is relaxed form of JSON RPC, for example jsonrpc key is not required
@@ -110,7 +114,7 @@ JSON `{"compact":true,"schema":0}` 27 bytes
 
 MessagePack 18 bytes
 
-ChainPack `|Map|String|7|'c'|'o'|'m'|'p'|'a'|'c'|'t'|Bool|1|String|6|'s'|'c'|'h'|'e'|'m'|'a'|UInt|0|TERM|` 23 bytes
+ChainPack `|Map|String|7|'c'|'o'|'m'|'p'|'a'|'c'|'t'|True|String|6|'s'|'c'|'h'|'e'|'m'|'a'|TinyUInt(0)|TERM|` 21 bytes
 
 ### RPC Examples
 #### Simple request
@@ -120,7 +124,7 @@ basicaly it is packed as JSON `{"id":10, "method":"foo", "params":123}`
 
 It is packed as the List in the ChainPack `[10, "foo", 123]`
 
-`|List|UInt|10|Blob|3|'f'|'o'|'o'|Int|10|Int|123|TERM|`
+`|List|TinyUInt(10)|Blob|3|'f'|'o'|'o'|UInt|123|TERM|`
 
 the metatype info is inserted to this plain data representation using TypeInfo chaining
 
