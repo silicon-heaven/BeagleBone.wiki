@@ -22,6 +22,7 @@
 | PackedUInt | |
 | PackedInt | Same as PackedUInt but value is rotated one bit left and sign is stored in LSB |
 | PackedDouble | |
+| PackedKeyVal | |
 | PackedBlob | |
 | PackedList | |
 | PackedTable | |
@@ -47,6 +48,11 @@ LSB is always the right most bit
 #### PackedDouble
 8 bytes blob
 
+#### PackedKeyVal
+| PackedBlob | PackedValue |
+|---|---|
+| key | val |
+
 #### PackedBlob
 | PackedUInt | binary data |
 |---|---|
@@ -63,7 +69,7 @@ LSB is always the right most bit
 ```
 #### PackedMap
 ```
-| PackedValue key 0 | PackedValue value 0 | PackedValue key 1 | PackedValue value 1 | ... | PackedValue key N | PackedValue value N | TERM |
+| PackedKeyVal 0 | PackedKeyVal 1 | ... | PackedKeyVal N | TERM |
 ```
 ### TypeId
 | value | TypeName | PackedData format | QVariant afinity | Note |
