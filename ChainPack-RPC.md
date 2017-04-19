@@ -130,8 +130,12 @@ basicaly it is packed as JSON `{"id":10, "method":"foo", "params":123}`
 
 It is packed as the List in the ChainPack `[10, "foo", 123]`
 
+`List(10, "foo", 123)`
+
 `|List|TinyUInt(10)|Blob|3|'f'|'o'|'o'|UInt|123|TERM|`
 
 the metatype info is inserted to this plain data representation using TypeInfo chaining
+
+`List(Int(10)|MetaTypeId(1), Blob("foo")|MetaTypeId(4), 123|MetaTypeId(5))`
 
 `|List`_|MetaTypeId|Request_`|UInt`_|MetatTypeId|Id_`|10|Blob`_|MetaTypeId|Method_`|3|'f'|'o'|'o'|Int`_|MetaTypeId|Params_`|123|TERM`
