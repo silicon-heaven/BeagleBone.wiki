@@ -115,7 +115,7 @@ MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
 | 10 | ErrorData | any | |
 
 ### Text representation
-* `type`(`value`)@`type`(`value`)@`type`(`value`)@ ...
+* `type`@`type`@`type`(`value`)(`value`)(`value`)
 
 JSON `{"id":10, "method":"foo", "params":123}`
 
@@ -143,6 +143,6 @@ It is packed as the List in the ChainPack `[10, "foo", 123]`
 
 the metatype info is inserted to this plain data representation using TypeInfo chaining
 
-`List(Int(10)@MetaTypeId(0), Blob("foo")@MetaTypeId(4), 123@MetaTypeId(5))@MetaTypeId(1)`
+`List@MetaTypeId(1)(Int@MetaTypeId(0)(10), Blob@MetaTypeId(4)("foo"), @MetaTypeId(5)123)`
 
 `|List|MetaTypeId|Request|UInt|MetatTypeId|Id|10|Blob|MetaTypeId|Method|3|'f'|'o'|'o'|Int|MetaTypeId|Params|123|TERM`
