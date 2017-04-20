@@ -115,11 +115,11 @@ MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
 | 10 | ErrorData | any | |
 
 ### Text representation
-* `type`@`type`@`type`(`value`)(`value`)(`value`)
+* `type[metatype](value)` where `metatype` is again of form `type[metatype](value)`
 
-JSON `{"id":10, "method":"foo", "params":123}`
-
-ChainPack `Map(KeyVal(Blob("id"),Int(10)), KeyVal(Blob("method"),Blob("foo")), KeyVal(Blob("params"),Int(123)))`
+#### Examples
+* JSON `{"id":10, "method":"foo", "params":123}`
+* ChainPack `Map(KeyVal(Blob("id"),Int(10)), KeyVal(Blob("method"),Blob("foo")), KeyVal(Blob("params"),Int(123)))`
 
 ### JSON Examples
 #### MessagePack example
