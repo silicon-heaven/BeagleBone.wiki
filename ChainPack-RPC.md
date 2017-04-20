@@ -146,6 +146,10 @@ It is packed as the List in the ChainPack `[10, "foo", 123]`
 
 the metatype info is inserted to this plain data representation using TypeInfo chaining
 
-`List[MetaTypeId(1)](Int[MetaTypeId(0)](10), Blob[MetaTypeId(4)]("foo"), Int[MetaTypeId(5)](123))` or short form `List[MetaTypeId(1)]([MetaTypeId(0)]10, [MetaTypeId(4)]"foo", [MetaTypeId(5)]123)`
+`List[MetaTypeId(1)](Int[MetaTypeId(0)](10), Blob[MetaTypeId(4)]("foo"), Int[MetaTypeId(5)](123))` 
+
+or short form 
+
+`List[MetaTypeId(1)]([MetaTypeId(0)]10, [MetaTypeId(4)]"foo", [MetaTypeId(5)]123)`
 
 `|List|MetaTypeId|Request|UInt|MetatTypeId|Id|10|Blob|MetaTypeId|Method|3|'f'|'o'|'o'|Int|MetaTypeId|Params|123|TERM`
