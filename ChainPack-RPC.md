@@ -118,8 +118,11 @@ MetaTypeNameSpaceId == 0 or unspecified is reserved for ChainPack RPC
 * `type[metatype](value)` where `metatype` is again of form `type[metatype](value)`
 
 #### Examples
+* JSON `[10, "foo", 12.3]`
+* ChainPack `List(Int(10), Blob("foo"), Double(12.3))`
+
 * JSON `{"id":10, "method":"foo", "params":123}`
-* ChainPack `Map(KeyVal(Blob("id"),Int(10)), KeyVal(Blob("method"),Blob("foo")), KeyVal(Blob("params"),Int(123)))`
+* ChainPack `Map(id, Int(10), method, Blob("foo"), "params", Int(123))`
 
 ### JSON Examples
 #### MessagePack example
@@ -137,7 +140,7 @@ basicaly it is packed as JSON `{"id":10, "method":"foo", "params":123}`
 
 It is packed as the List in the ChainPack `[10, "foo", 123]`
 
-`List(10, "foo", 123)`
+`List(Int(10), Blob("foo"), Int(123))`
 
 `|List|TinyUInt(10)|Blob|3|'f'|'o'|'o'|UInt|123|TERM|`
 
