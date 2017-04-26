@@ -85,7 +85,7 @@ like PackedUInt of size 64
 | 8 | List | PackedList | QVariant::List |  |
 | 9 | Table | PackedTable | QVariant::List |  |
 | 10 | Map | PackedMap | QVariant::Map |  |
-| 11 | DateTime | PackedUInt | QVariant::DateTime | uint64_t msecs since epoch |
+| 11 | DateTime | PackedInt | QVariant::DateTime | int64_t msecs since epoch |
 | 12 | True | PackedNull | QVariant::Bool | |
 | 13 | False | PackedNull | QVariant::Bool | |
 | 14 | MetaTypeId | PackedUInt | | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
