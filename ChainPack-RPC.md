@@ -85,12 +85,12 @@ like PackedUInt of size 64
 | 8 | List | PackedList | QVariant::List |  |
 | 9 | Table | PackedTable | QVariant::List |  |
 | 10 | Map | PackedMap | QVariant::Map |  |
-| 11 | DateTime | PackedBlob | QVariant::DateTime | yyyy-MM-ddThh:mm:ss[.zzz][+xx] |
+| 11 | DateTime | PackedUInt | QVariant::DateTime | uint64_t msecs since epoch |
 | 12 | True | PackedNull | QVariant::Bool | |
 | 13 | False | PackedNull | QVariant::Bool | |
-| 14 | MetaTypeId | PackedInt | | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
+| 14 | MetaTypeId | PackedUInt | | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
 | 15 | MetaTypeName | PackedBlob | | Name of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
-| 16 | MetaTypeNameSpaceId | PackedInt | | Name space ID of meta data chained to TypeId |
+| 16 | MetaTypeNameSpaceId | PackedUInt | | Name space ID of meta data chained to TypeId |
 | 17 | MetaTypeNameSpaceName | PackedBlob | | Name space name of meta data chained to TypeId |
 | 18-63 | reserved | | |  |
 | 64-127 | TinyUInt | PackedNull | QVariant::Int | unsigned int, values 0-63 |
