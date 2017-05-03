@@ -74,7 +74,7 @@ raw 8 bytes of double binary
 ### TypeId
 | value | TypeName | PackedData format | QVariant afinity | Note |
 |---|---|---|---|---|
-|  | TERM | PackedNull | N/A | Internal type used for the list and map termination |
+| 0 | TERM | PackedNull | N/A | Internal type used for the list and map termination |
 |  | FALSE | PackedNull | QVariant::Bool | |
 |  | TRUE | PackedNull | QVariant::Bool | |
 |  | Null | PackedNull | QVariant::Invalid |  |
@@ -91,7 +91,7 @@ raw 8 bytes of double binary
 |  | MetaTypeId | PackedUInt | | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
 |  | MetaTypeNameSpaceId | PackedUInt | | Name space ID of meta data chained to TypeId |
 |  | MetaTypeName | PackedBlob | | Name of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
-|  | MetaTypeNameSpaceName | PackedBlob | | Name space name of meta data chained to TypeId |
+| 17 | MetaTypeNameSpaceName | PackedBlob | | Name space name of meta data chained to TypeId |
 | 18-63 | reserved | | |  |
 | 64-127 | TinyUInt | PackedNull | QVariant::Int | unsigned int, values 0-63 |
 
