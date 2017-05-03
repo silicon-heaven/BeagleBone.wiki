@@ -46,7 +46,7 @@ LSB is always the right most bit
 +/- 8192 ... 1048575 (2^20-1) |1|s|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- MSB
 ```
 #### PackedDouble
-like PackedUInt of size 64
+raw 8 bytes of double binary
 
 #### PackedBlob
 | PackedUInt | binary data |
@@ -86,8 +86,8 @@ like PackedUInt of size 64
 | 9 | Table | PackedTable | QVariant::List |  |
 | 10 | Map | PackedMap | QVariant::Map |  |
 | 11 | DateTime | PackedInt | QVariant::DateTime | int64_t msecs since epoch |
-| 12 | True | PackedNull | QVariant::Bool | |
-| 13 | False | PackedNull | QVariant::Bool | |
+| 12 | False | PackedNull | QVariant::Bool | |
+| 13 | True | PackedNull | QVariant::Bool | |
 | 14 | MetaTypeId | PackedUInt | | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
 | 15 | MetaTypeNameSpaceId | PackedUInt | | Name space ID of meta data chained to TypeId |
 | 16 | MetaTypeName | PackedBlob | | Name of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
