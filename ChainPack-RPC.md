@@ -84,10 +84,10 @@ raw 8 bytes of double binary
 |  | Bool | PackedUInt | QVariant::Bool | for bool values in Table, single bool value can be packed as True or False |
 |  | Blob | PackedBlob | QVariant::ByteArray |  |
 |  | String (utf8) | PackedBlob | QVariant::String |  |
+|  | DateTime | PackedInt | QVariant::DateTime | int64_t msecs since epoch |
 |  | List | PackedList | QVariant::List |  |
 |  | Table | PackedTable | QVariant::List |  |
 |  | Map | PackedMap | QVariant::Map |  |
-|  | DateTime | PackedInt | QVariant::DateTime | int64_t msecs since epoch |
 |  | MetaTypeId | PackedUInt | | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
 |  | MetaTypeNameSpaceId | PackedUInt | | Name space ID of meta data chained to TypeId |
 |  | MetaTypeName | PackedBlob | | Name of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
