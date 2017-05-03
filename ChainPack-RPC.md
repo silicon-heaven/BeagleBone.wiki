@@ -74,24 +74,24 @@ raw 8 bytes of double binary
 ### TypeId
 | value | TypeName | PackedData format | QVariant afinity | Note |
 |---|---|---|---|---|
-| 0 | TERM | PackedNull | N/A | Internal type used for the list and map termination |
-| 1 | Null | PackedNull | QVariant::Invalid |  |
-| 2 | UInt | PackedUInt | QVariant::UInt |  |
-| 3 | Int | PackedInt | QVariant::Int |  |
-| 4 | Double | PackedDouble | QVariant::Double |  |
-| 5 | Bool | PackedUInt | QVariant::Bool | for bool values in Table, single bool value can be packed as True or False |
-| 6 | Blob | PackedBlob | QVariant::ByteArray |  |
-| 7 | String (utf8) | PackedBlob | QVariant::String |  |
-| 8 | List | PackedList | QVariant::List |  |
-| 9 | Table | PackedTable | QVariant::List |  |
-| 10 | Map | PackedMap | QVariant::Map |  |
-| 11 | DateTime | PackedInt | QVariant::DateTime | int64_t msecs since epoch |
-| 12 | False | PackedNull | QVariant::Bool | |
-| 13 | True | PackedNull | QVariant::Bool | |
-| 14 | MetaTypeId | PackedUInt | | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
-| 15 | MetaTypeNameSpaceId | PackedUInt | | Name space ID of meta data chained to TypeId |
-| 16 | MetaTypeName | PackedBlob | | Name of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
-| 17 | MetaTypeNameSpaceName | PackedBlob | | Name space name of meta data chained to TypeId |
+|  | TERM | PackedNull | N/A | Internal type used for the list and map termination |
+|  | FALSE | PackedNull | QVariant::Bool | |
+|  | TRUE | PackedNull | QVariant::Bool | |
+|  | Null | PackedNull | QVariant::Invalid |  |
+|  | UInt | PackedUInt | QVariant::UInt |  |
+|  | Int | PackedInt | QVariant::Int |  |
+|  | Double | PackedDouble | QVariant::Double |  |
+|  | Bool | PackedUInt | QVariant::Bool | for bool values in Table, single bool value can be packed as True or False |
+|  | Blob | PackedBlob | QVariant::ByteArray |  |
+|  | String (utf8) | PackedBlob | QVariant::String |  |
+|  | List | PackedList | QVariant::List |  |
+|  | Table | PackedTable | QVariant::List |  |
+|  | Map | PackedMap | QVariant::Map |  |
+|  | DateTime | PackedInt | QVariant::DateTime | int64_t msecs since epoch |
+|  | MetaTypeId | PackedUInt | | ID of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
+|  | MetaTypeNameSpaceId | PackedUInt | | Name space ID of meta data chained to TypeId |
+|  | MetaTypeName | PackedBlob | | Name of meta data chained to TypeId, can be chained with MetaTypeNameSpaceId or MetaTypeNameSpaceName |
+|  | MetaTypeNameSpaceName | PackedBlob | | Name space name of meta data chained to TypeId |
 | 18-63 | reserved | | |  |
 | 64-127 | TinyUInt | PackedNull | QVariant::Int | unsigned int, values 0-63 |
 
