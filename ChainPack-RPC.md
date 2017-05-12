@@ -79,17 +79,15 @@ raw 8 bytes of double binary
 | PackedKeyVal 0 | PackedKeyVal 1 | ... | PackedKeyVal N | TERM |
 ```
 ### TypeId
-```
-0 00000000 TERM
-1 00000001 False
-2 00000010 True
-3 00000011 Null
-4 00000100 UInt
-5 00000101 Int
-6 00000110 Double
-7 00000111 Bool
-8 00001000 Blob
-9 00001001 String
+``` 1 00000001 False
+ 2 00000010 True
+ 3 00000011 Null
+ 4 00000100 UInt
+ 5 00000101 Int
+ 6 00000110 Double
+ 7 00000111 Bool
+ 8 00001000 Blob
+ 9 00001001 String
 10 00001010 DateTime
 11 00001011 List
 12 00001100 Table
