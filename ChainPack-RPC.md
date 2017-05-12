@@ -15,12 +15,18 @@
 *TypeId* - integer number of value 0 .. 127
 *ChainBit* - tells that there is a PackedValue directly after TypeInfo and it contains MetaData for this TypeId
 
+without meta data: `TypeInfo|PackedValue(meta data)|PackedData|`
+
+with 1 meta data chained object: `TypeInfo|TypeInfo1|PackedData1|PackedData|`
+
+with 2 meta data chained objects: `TypeInfo|TypeInfo1|TypeInfo2|PackedData2|PackedData1|PackedData|`
+
+
 ### PackedData formats
 | Name | Note |
 |---|---|
 | PackedNull | |
 | PackedUInt | |
-| PackedInt | Same as PackedUInt but value is rotated one bit left and sign is stored in LSB |
 | PackedDouble | |
 | PackedBlob | |
 | PackedKeyVal | |
@@ -37,13 +43,6 @@ MSB is most significant byte
 0 ... 127                 |0|x|x|x|x|x|x|x|<-- MSB
 128 ... 16383 (2^14-1)    |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- MSB
 2^14 ... 2097151 (2^21-1) |1|x|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- MSB
-```
-#### PackedInt
-LSB is always the right most bit
-```
-+/- 0 ... 63                  |0|s|x|x|x|x|x|x|<-- MSB
-+/- 64 ... 8191 (2^13-1)      |1|s|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- MSB
-+/- 8192 ... 1048575 (2^20-1) |1|s|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- MSB
 ```
 #### PackedDouble
 raw 8 bytes of double binary
