@@ -79,7 +79,9 @@ raw 8 bytes of double binary
 | PackedKeyVal 0 | PackedKeyVal 1 | ... | PackedKeyVal N | TERM |
 ```
 ### TypeId
-``` 1 00000001 False
+```
+ 0 00000000 TERM
+ 1 00000001 False
  2 00000010 True
  3 00000011 Null
  4 00000100 UInt
