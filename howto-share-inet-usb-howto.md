@@ -54,4 +54,7 @@ You might have to add DNS addres to resolv.conf
 ```sh
 echo "nameserver 8.8.8.8" >> /etc/resolv.conf
 ```
+```sh
+echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf 1>/dev/null
+```
 
