@@ -13,7 +13,7 @@ ip route add default via 192.168.7.1
 ```
 On host (desktop)
 * find using `ip addr` name of interface with address `192.168.7.1`. It is `eth6` in my case
-* find interface prividing internet access. It is `wlan0` in my case, can be `ppp0` or different, if one is using VPN.
+* find interface providing the internet access. It is `wlan0` in my case, can be `ppp0` or different, if one is using VPN.
 
 make-nat.sh
 ```sh
