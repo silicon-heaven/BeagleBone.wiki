@@ -61,13 +61,20 @@ Values 0-63 are packed directly in TypeInfo to save one byte.
 LSB is less significant byte
 ```
    0 ... 127              |0|x|x|x|x|x|x|x|<-- LSB
- 128 ... 16383 (2^14-1)   |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- LSB
-2^14 ... 2097151 (2^21-1) |1|x|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|x|<-- LSB
+  128 ... 16383 (2^14-1)  |1|0|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+2^14 ... 2097151 (2^21-1) |1|1|0|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+                          |1|1|1|0|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+                          |1|1|1|1|n|n|n|n| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| ... <-- LSB
+                          n ==  0 -> 4 bytes (32 bit number)
+                          n ==  1 -> 5 bytes
+                          n == 14 -> 19 bytes
+                          n == 15 -> for future (number of bytes will be specified in next byte)
 ```
 example:
 ```
-UInt(3):   00000011
-UInt(64):  10000110|01000000
+UInt(3):     00000011
+UInt(81):    10000111|01010001
+UInt(59049): 10000111|11000000|11100110|10101001
 ```
 ##### Int
 Values 0-63 are packed directly in TypeInfo like `64+n` to save one byte.
@@ -75,14 +82,20 @@ Values 0-63 are packed directly in TypeInfo like `64+n` to save one byte.
 LSB is less significant byte
 s is sign bit
 ```
-   0 ... 63               |0|x|x|x|x|x|x|s|<-- LSB
-  64 ... 8191 (2^13-1)    |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|s|<-- LSB
-8192 ... 1048575 (2^20-1) |1|x|x|x|x|x|x|x| |1|x|x|x|x|x|x|x| |0|x|x|x|x|x|x|s|<-- LSB
+   0 ... 63              |s|0|x|x|x|x|x|x|<-- LSB
+  64 ... 2^13-1          |s|1|0|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+2^13 ... 2^20-1          |s|1|1|0|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+                         |s|1|1|1|n|n|n|n| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+                          n ==  0 -> 3 bytes
+                          n ==  1 -> 4 bytes
+                          n == 14 -> 18 bytes
+                          n == 15 -> for future (number of bytes will be specified in next byte)
 ```
 example:
 ```
 Int(3):    01000011
-Int(-47):  10000111|01011111
+Int(81):  10001000|01000000|01010001
+Int(-81): 10001000|11000000|01010001
 ```
 ##### Double
 64 bit blob
