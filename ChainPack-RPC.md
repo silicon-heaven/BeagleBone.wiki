@@ -16,23 +16,35 @@ There are more types than JSON offers, like TimeStamp or Blob
 
 #### TypeInfo
 ```
-128 10000000 TERM
-129 10000001 META_TYPE_ID
-130 10000010 META_TYPE_NAMESPACE_ID
-131 10000011 FALSE
-132 10000100 TRUE
-133 10000101 Null
-134 10000110 UInt
-135 10000111 Int
-136 10001000 Double
-137 10001001 Bool
-138 10001010 Blob
-139 10001011 String
-140 10001100 DateTime
-141 10001101 List
-142 10001110 Map
-143 10001111 IMap
-144 10010000 MetaIMap
+128 10000000 META_TYPE_ID
+129 10000001 META_TYPE_NAMESPACE_ID
+130 10000010 FALSE
+131 10000011 TRUE
+132 10000100 Null
+133 10000101 UInt
+134 10000110 Int
+135 10000111 Double
+136 10001000 Bool
+137 10001001 Blob
+138 10001010 String
+139 10001011 DateTime
+140 10001100 List
+141 10001101 Map
+142 10001110 IMap
+143 10001111 MetaIMap
+196 11000100 Null_Array
+197 11000101 UInt_Array
+198 11000110 Int_Array
+199 11000111 Double_Array
+200 11001000 Bool_Array
+201 11001001 Blob_Array
+202 11001010 String_Array
+203 11001011 DateTime_Array
+204 11001100 List_Array
+205 11001101 Map_Array
+206 11001110 IMap_Array
+207 11001111 MetaIMap_Array
+255 11111111 TERM
 ```
 #### Arrays
 When `ARRAY_FLAG` (bit 6) is set in TypeInfo, than an array of this type is packed. 
@@ -44,7 +56,7 @@ example: Int[] = {1,2,3}:  11000111|00000011|00000010|00000100|00000110
 ```
 
 ##### TERM
-Special type. This byte is never part of UInt PackedData, currently not used
+Special type. Terminates packed List and Map elements
 ##### META_TYPE_ID
 Optimization type, packed as UInt. Used to save 1 byte when META_TYPE_ID is added to value 
 ##### META_TYPE_NAMESPACE_ID
@@ -67,8 +79,9 @@ LSB is less significant byte
                           |1|1|1|1|n|n|n|n| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| ... <-- LSB
                           n ==  0 -> 4 bytes (32 bit number)
                           n ==  1 -> 5 bytes
-                          n == 14 -> 19 bytes
-                          n == 15 -> for future (number of bytes will be specified in next byte)
+                          n == 13 -> 18 bytes
+                          n == 14 -> for future (number of bytes will be specified in next byte)
+                          n == 15 -> not used, to not be mixed with TERM
 ```
 example:
 ```
@@ -88,8 +101,9 @@ s is sign bit
                          |s|1|1|1|n|n|n|n| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
                           n ==  0 -> 3 bytes
                           n ==  1 -> 4 bytes
-                          n == 14 -> 18 bytes
-                          n == 15 -> for future (number of bytes will be specified in next byte)
+                          n == 13 -> 17 bytes
+                          n == 14 -> for future (number of bytes will be specified in next byte)
+                          n == 15 -> not used, to not be mixed with TERM
 ```
 example:
 ```
@@ -124,28 +138,32 @@ example:
 ```
 ##### List
 ```
-+-------------+------------+-----+------------+
-| UInt length | RpcValue_1 | ... | RpcValue_n |
-+-------------+------------+-----+------------+
++------------+-----+------------+------+
+| RpcValue_1 | ... | RpcValue_n | TERM |
++------------+-----+------------+------+
 example:
-["a",123,true,[1,2,3],null]:  10001101|00000101|10001011|00000001|01100001|10000111|10000001|01110110|10000100|10001101|00000011|01000001|01000010|01000011|10000101
+["a",123,true,[1,2,3],null]
+10001100|10001010|00000001|01100001|10000110|01000000|01111011|10000011|10001100|01000001|01000010|01000011|11111111|10000100|11111111
 ```
 ##### Map
 ```
-+-------------+------------+------------+-----+------------+------------+
-| UInt length | Blob key_1 | RpcValue_1 | ... | Blob key_n | RpcValue_n |
-+-------------+------------+------------+-----+------------+------------+
++------------+------------+-----+------------+------------+------+
+| Blob key_1 | RpcValue_1 | ... | Blob key_n | RpcValue_n | TERM |
++------------+------------+-----+------------+------------+------+
 example:
-{"bar":2,"baz":3,"foo":1}:  10001110|00000011|00000011|01100010|01100001|01110010|01000010|00000011|01100010|01100001|01111010|01000011|00000011|01100110|01101111|01101111|01000001
-
+{"bar":2,"baz":3,"foo":1}
+10001101|00000011|01100010|01100001|01110010|01000010|00000011|01100010|01100001|01111010|01000011|00000011|01100110|01101111|01101111|01000001|11111111
+{"bar":2,"baz":3,"foo":[11,12,13]}
+10001101|00000011|01100010|01100001|01110010|01000010|00000011|01100010|01100001|01111010|01000011|00000011|01100110|01101111|01101111|10001100|01001011|01001100|01001101|11111111|11111111
 ```
 ##### IMap
 ```
-+-------------+------------+------------+-----+------------+------------+
-| UInt length | UInt key_1 | RpcValue_1 | ... | UInt key_n | RpcValue_n |
-+-------------+------------+------------+-----+------------+------------+
++------------+------------+-----+------------+------------+------+
+| UInt key_1 | RpcValue_1 | ... | UInt key_n | RpcValue_n | TERM |
++------------+------------+-----+------------+------------+------+
 example:
-{1:"foo",2:"bar",3:"baz"}:  10001111|00000011|00000001|10001011|00000011|01100110|01101111|01101111|00000010|10001011|00000011|01100010|01100001|01110010|00000011|10001011|00000011|01100010|01100001|01111010
+{1:"foo",2:"bar",333:15}
+10001110|00000001|10001010|00000011|01100110|01101111|01101111|00000010|10001010|00000011|01100010|01100001|01110010|10000001|01001101|01001111|11111111
 ```
 ##### MetaIMap
 like IMap, but used for meta data storage
@@ -155,7 +173,8 @@ MetaData are prepend before packed RpcValue in form of types `META_TYPE_ID`, `ME
 
 example:
 ```
-<1:2u,2:1u,8:"foo",9:[1,2,3]>[17,18,19]:  10000001|00000010|10000010|00000001|10010000|00000010|00001000|10001011|00000011|01100110|01101111|01101111|00001001|10001101|00000011|01000001|01000010|01000011|10001101|00000011|01010001|01010010|01010011
+<1:2,2:1,8:"foo",9:[1,2,3]>[17,18,19]
+10000000|00000010|10000001|00000001|10001111|00000001|00000010|00000010|01000001|00001000|10001010|00000011|01100110|01101111|01101111|00001001|10001100|01000001|01000010|01000011|11111111|11111111|10001100|01010001|01010010|01010011|11111111
 ```
 ## RPC
 ChainPack RPC is relaxed form of JSON RPC, for example `jsonrpc` key is not required
