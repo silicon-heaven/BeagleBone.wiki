@@ -1,6 +1,4 @@
 # Silicon Heaven wiki
-## ChainPack
-* [ChainPack RPC](ChainPack-RPC)
 
 ## How To
 * [Share internet connection via host USB HowTo](howto-share-inet-usb-howto)
